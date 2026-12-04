@@ -16,8 +16,7 @@
   font-weight: 500;
 }
 
-.eventDate,
-.registrationStatus {
+.eventDate {
   margin: 0;
   color: #424242;
   font-size: .875rem;
@@ -33,6 +32,42 @@
   min-height: 44px;
   gap: 8px;
   font-weight: 600;
+}
+
+.partnerLogos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: 20px clamp(16px, 3vw, 40px);
+  max-width: 840px;
+  margin: clamp(28px, 5vw, 48px) auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.partnerLogos li {
+  min-width: 0;
+}
+
+.partnerLogos img {
+  display: block;
+  filter: brightness(0);
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  max-height: 58px;
+  object-fit: contain;
+}
+
+.partnerLogoIas {
+  filter: brightness(0);
+}
+
+@media (max-width: 600px) {
+  .partnerLogos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 main .sectionTitle {

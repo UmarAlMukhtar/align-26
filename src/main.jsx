@@ -7,10 +7,10 @@ import './footer.css'
 import './motion.css'
 
 const ease = [0.16, 1, 0.3, 1]
-const localRegistration = import.meta.env.DEV
+const registrationUrl = 'https://luma.com/event/evt-IoNI4f9zYe4N9zd'
 const reveal = { initial: { opacity: 0, y: 28, filter: 'blur(8px)' }, whileInView: { opacity: 1, y: 0, filter: 'blur(0px)' }, viewport: { once: true, amount: 0.18 }, transition: { duration: .85, ease } }
 const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=LBS+College+of+Engineering%2C+Povval%2C+Kasaragod%2C+Kerala+671542'
-const mapsEmbedUrl = 'https://www.openstreetmap.org/export/embed.html?bbox=75.073%2C12.499%2C75.088%2C12.508&layer=mapnik&marker=12.50358%2C75.08078'
+const mapsEmbedUrl = 'https://www.openstreetmap.org/export/embed.html?bbox=75.07703%2C12.50133%2C75.08453%2C12.50583&layer=mapnik&marker=12.50358%2C75.08078'
 
 const timeline = [
   ['09:30', 'Registration & Reporting', 'Participant arrival, reporting and attendance.'],
@@ -122,24 +122,20 @@ function App() {
             <div className="menuPanelInner">
               <span className="menuLabel">Navigate</span>
               <div className="menuLinks">{navigation.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}<span>↗</span></a>)}</div>
-              <div className="menuNotice">Registration details coming soon.</div>
+              <a className="menuNotice" href={registrationUrl} data-luma-action="checkout" data-luma-event-id="evt-IoNI4f9zYe4N9zd" onClick={() => setMenuOpen(false)}>Register for ALIGN ’26</a>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {localRegistration && (
-        <>
-          <link rel="preconnect" href="https://embed.lu.ma" />
-          <link rel="preconnect" href="https://luma.com" />
-          <script
-            id="luma-checkout"
-            src="https://embed.lu.ma/checkout-button.js"
-            async
-            onLoad={() => window.luma?.initCheckout()}
-          />
-        </>
-      )}
+      <link rel="preconnect" href="https://embed.lu.ma" />
+      <link rel="preconnect" href="https://luma.com" />
+      <script
+        id="luma-checkout"
+        src="https://embed.lu.ma/checkout-button.js"
+        async
+        onLoad={() => window.luma?.initCheckout()}
+      />
 
       <main>
         <section className="hero" id="top">
@@ -155,18 +151,15 @@ function App() {
                 <p className="heroDescription">IEEE IAS Industry–Academia Connect</p>
                 <p className="eventDate"><time dateTime="2026-12-18">Friday, 18 December 2026</time> · LBS College of Engineering, Kasaragod</p>
                 <div className="buttons">
-                  {localRegistration ? (
-                    <a
-                      className="btn primary registrationButton"
-                      href="https://luma.com/event/evt-IoNI4f9zYe4N9zd"
-                      data-luma-action="checkout"
-                      data-luma-event-id="evt-IoNI4f9zYe4N9zd"
-                    >
-                      Register for ALIGN ’26 <ArrowUpRight size={16} aria-hidden="true" />
-                    </a>
-                  ) : null}
-                  <a className={localRegistration ? 'btn secondary' : 'btn primary'} href="#program">View the program</a>
-                  {!localRegistration && <span className="registrationStatus">Registration hasn’t opened yet.</span>}
+                  <a
+                    className="btn primary registrationButton"
+                    href={registrationUrl}
+                    data-luma-action="checkout"
+                    data-luma-event-id="evt-IoNI4f9zYe4N9zd"
+                  >
+                    Register for ALIGN ’26 <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                  <a className="btn secondary" href="#program">View the program</a>
                 </div>
               </div>
             </div>
@@ -177,6 +170,12 @@ function App() {
           <div className="shell">
             <h2 className="sectionTitle">About ALIGN ’26</h2>
             <p className="lead">The IEEE Industry Applications Society Student Branch Chapter at LBSCEK is bringing students and faculty together with engineers and startup founders for an industry panel, a hands-on workshop and an individual technical quiz.</p>
+            <ul className="partnerLogos" aria-label="IEEE partners" role="list">
+              <li><img src="/ieee-wordmark.png" alt="IEEE" width="1192" height="348" loading="lazy" /></li>
+              <li><img src="/ieee-joint-chapter-kerala.png" alt="IEEE IA, IE and PELS Joint Chapter Kerala" width="960" height="300" loading="lazy" /></li>
+              <li><img src="/ieee-student-branch-lbscek.png" alt="IEEE Student Branch LBSCEK" width="557" height="390" loading="lazy" /></li>
+              <li><img className="partnerLogoIas" src="/ieee-ias-primary-logo.png" alt="IEEE Industry Applications Society" width="1875" height="521" loading="lazy" /></li>
+            </ul>
           </div>
         </section>
 
@@ -249,8 +248,8 @@ function App() {
               <Faq q="Is the event limited to IEEE members?">No. Students can attend without an IEEE membership.</Faq>
               <Faq q="Is food provided?">Yes. Lunch and refreshments are planned for registered participants.</Faq>
               <Faq q="Does the event include a workshop?">Yes. The program includes a hands-on technical workshop focused on emerging IEEE IAS-related technologies.</Faq>
-              <Faq q="When will registration open?">The organizers haven’t announced a registration date.</Faq>
-              <Faq q="Will certificates be provided?">The organizers haven’t confirmed whether certificates will be available.</Faq>
+              <Faq q="How do I register?">Open the <a href={registrationUrl}>ALIGN ’26 registration page on Luma</a> to register.</Faq>
+              <Faq q="Will certificates be provided?">Yes. Certificates will be provided.</Faq>
             </div>
           </div>
         </section>
