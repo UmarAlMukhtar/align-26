@@ -62,20 +62,28 @@
   .partnerLogos {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    max-width: 360px;
-  }
-
-  .partnerLogos li:nth-child(odd) {
-    justify-self: end;
-  }
-
-  .partnerLogos li:nth-child(even) {
-    justify-self: start;
+    gap: 20px 24px;
+    max-width: 340px;
   }
 
   .partnerLogos img {
-    height: clamp(32px, 10vw, 50px);
+    width: 100%;
+    height: clamp(46px, 15vw, 62px);
+  }
+
+  .program {
+    margin-top: 28px;
+  }
+
+  .program .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding: 20px 0;
+  }
+
+  .program .row h3 {
+    font-size: 20px;
+    margin-bottom: 6px;
   }
 }
 
