@@ -149,7 +149,7 @@ function App() {
               <div>
                 <h1>ALIGN ’26</h1>
                 <p className="heroDescription">IEEE IAS Industry–Academia Connect</p>
-                <p className="eventDate"><time dateTime="2026-12-18">Friday, 18 December 2026</time> · LBS College of Engineering, Kasaragod</p>
+                <p className="eventDate"><time dateTime="2026-12-18">Friday, 18 December 2026</time> · 9:30 AM–5:00 PM IST · LBS College of Engineering, Kasaragod</p>
                 <div className="buttons">
                   <a
                     className="btn primary registrationButton"
