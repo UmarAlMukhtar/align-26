@@ -1,0 +1,137 @@
+@import './green.css';
+
+section.content.darkSection,
+footer.siteFooter {
+  background-image:
+    linear-gradient(90deg, #03291d 28%, transparent 100%),
+    repeating-linear-gradient(134deg, transparent 0 31px, #17d98418 31px 34px, transparent 34px 42px, #17d9840d 42px 48px) !important;
+}
+
+.heroFooter .eventDate time {
+  text-decoration-color: #00a35c;
+}
+
+.darkSection .sectionTitle {
+  color: #86efb8;
+}
+
+.darkSection .chip {
+  border-color: #399168;
+}
+
+.mobileEventDetails {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .hero {
+    min-height: 0;
+    padding-top: 72px;
+  }
+
+  .hero .videoWrap {
+    position: relative;
+    width: calc(100% - 36px);
+    height: auto;
+    aspect-ratio: 6 / 5;
+    max-height: 320px;
+    margin: 0 18px;
+    border-radius: 16px;
+    background: #f4f4f4;
+  }
+
+  .hero .videoWrap video {
+    scale: 1.22;
+  }
+
+  .hero .heroFooter {
+    display: flex;
+    flex: 1;
+    margin: 0;
+    padding-top: 28px;
+    padding-bottom: 20px;
+    background: #fff;
+  }
+
+  .heroFooter .footGrid,
+  .heroFooter .footGrid > div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .heroFooter h1 {
+    font-size: clamp(1.5rem, 7.5vw, 2.5rem);
+    font-weight: 700;
+  }
+
+  .heroFooter .heroDescription {
+    margin: 8px 0 0;
+    font-size: .875rem;
+    font-weight: 600;
+  }
+
+  .heroFooter .eventDate {
+    display: none;
+  }
+
+  .mobileEventDetails {
+    display: grid;
+    gap: 9px;
+    margin-top: 14px;
+    padding-top: 8px;
+    border-top: 1px solid #d8e0db;
+  }
+
+  .mobileEventDetails > div {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .mobileEventDetails svg {
+    flex: none;
+    width: 13px;
+    height: 13px;
+    margin-top: 2px;
+    color: #075438;
+  }
+
+  .mobileEventDetails p {
+    margin: 0;
+    color: #35423a;
+    font-size: .75rem;
+    line-height: 1.4;
+  }
+
+  .mobileEventDetails time {
+    color: #075438;
+    font-size: .875rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .mobileEventDetails span {
+    display: block;
+    margin-top: 2px;
+    color: #555;
+    font-size: inherit;
+    font-weight: 400;
+  }
+
+  .heroFooter .buttons {
+    margin-top: 20px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .heroFooter .buttons .btn {
+    min-height: 44px;
+  }
+
+  .heroFooter .buttons .btn.secondary {
+    border-color: #ccd8d0;
+  }
+}

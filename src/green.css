@@ -1,0 +1,38 @@
+.heroFooter .registrationButton {
+  background: #075438;
+}
+
+.heroFooter .registrationButton:hover {
+  background: #06442e;
+}
+
+.heroFooter .eventDate time {
+  color: #075438;
+  font-weight: 600;
+  text-decoration: underline #00ad61 2px;
+  text-underline-offset: 4px;
+}
+
+section.content.darkSection {
+  background: #03291d !important;
+}
+
+footer.siteFooter {
+  background: #03291d;
+}
+
+.darkSection .card {
+  background: #093528;
+  border-color: #285647;
+}
+
+.darkSection .card:hover {
+  background: #103c2f;
+  border-color: #3b6959;
+}
+
+.darkSection .chip,
+.siteFooter .footerSocial a,
+.siteFooter .footerBottom {
+  border-color: #285647;
+}

@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react'
 import ReactDOM from 'react-dom/client'
 import { AnimatePresence, motion, MotionConfig, useReducedMotion } from 'motion/react'
-import { ArrowUpRight, Instagram, Linkedin, Plus, X } from 'lucide-react'
+import { ArrowUpRight, CalendarDays, Instagram, Linkedin, MapPin, Plus, X } from 'lucide-react'
 import './styles.css'
 import './footer.css'
 import './motion.css'
+import './green-pattern.css'
 
 const ease = [0.16, 1, 0.3, 1]
 const registrationUrl = 'https://luma.com/event/evt-IoNI4f9zYe4N9zd'
@@ -150,6 +151,16 @@ function App() {
                 <h1>ALIGN ’26</h1>
                 <p className="heroDescription">IEEE IAS Industry–Academia Connect</p>
                 <p className="eventDate"><time dateTime="2026-12-18">Friday, 18 December 2026</time> · 9:30 AM–5:00 PM IST · LBS College of Engineering, Kasaragod</p>
+                <div className="mobileEventDetails">
+                  <div>
+                    <CalendarDays size={20} aria-hidden="true" />
+                    <p><time dateTime="2026-12-18">Friday, 18 December 2026</time><span>9:30 AM–5:00 PM IST</span></p>
+                  </div>
+                  <div>
+                    <MapPin size={20} aria-hidden="true" />
+                    <p>LBS College of Engineering, Kasaragod</p>
+                  </div>
+                </div>
                 <div className="buttons">
                   <a
                     className="btn primary registrationButton"
