@@ -35,10 +35,9 @@
 }
 
 .partnerLogos {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
   align-items: center;
-  justify-items: center;
+  justify-content: center;
   gap: 20px clamp(16px, 3vw, 40px);
   max-width: 840px;
   margin: clamp(28px, 5vw, 48px) auto 0;
@@ -55,18 +54,28 @@
   filter: brightness(0);
   max-width: 100%;
   width: auto;
-  height: auto;
-  max-height: 58px;
+  height: clamp(40px, 7vw, 58px);
   object-fit: contain;
-}
-
-.partnerLogoIas {
-  filter: brightness(0);
 }
 
 @media (max-width: 600px) {
   .partnerLogos {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 360px;
+  }
+
+  .partnerLogos li:nth-child(odd) {
+    justify-self: end;
+  }
+
+  .partnerLogos li:nth-child(even) {
+    justify-self: start;
+  }
+
+  .partnerLogos img {
+    height: clamp(32px, 10vw, 50px);
   }
 }
 
