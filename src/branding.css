@@ -1,0 +1,44 @@
+.heroFooter .heroWordmark {
+  display: block;
+  width: min(100%, clamp(360px, 34vw, 475px));
+  height: auto;
+}
+
+.navWordmark,
+.footerWordmark {
+  display: block;
+  height: auto;
+}
+
+.navWordmark {
+  width: 110px;
+}
+
+.footerWordmark {
+  width: min(182px, 65vw);
+}
+
+.aboutOrganizers {
+  margin: 22px 0 0;
+  max-width: 780px;
+  color: #35423a;
+  line-height: 1.55;
+}
+
+.siteFooter .footerOrganizers {
+  color: #ccc;
+}
+
+.footerOrganizers strong {
+  color: #fff;
+}
+
+@media (max-width: 767px) {
+  .heroFooter .heroWordmark {
+    width: min(100%, 340px);
+  }
+
+  .navWordmark {
+    width: 102px;
+  }
+}

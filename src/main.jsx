@@ -6,6 +6,7 @@ import './styles.css'
 import './footer.css'
 import './motion.css'
 import './green-pattern.css'
+import './branding.css'
 
 const ease = [0.16, 1, 0.3, 1]
 const registrationUrl = 'https://luma.com/event/evt-IoNI4f9zYe4N9zd'
@@ -22,9 +23,7 @@ const timeline = [
   ['15:00', 'Technical Quiz & Closing', 'An individual technical quiz based on the day’s concepts, followed by recognition and closing remarks.']
 ]
 
-function LogoMark() {
-  return <span className="logoMark"><i /><i /></span>
-}
+const organizerCredit = 'IEEE IAS SBC, IEEE SB LBSCEK & IEEE IA/IE/PELS Joint Chapter Kerala'
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -75,7 +74,9 @@ function App() {
       <style>{`.menuButton{border:0;cursor:pointer;font-family:inherit}.menuPanel{position:fixed;z-index:45;top:72px;right:16px;width:min(360px,calc(100vw - 32px));background:#050505;color:#fff;border-radius:22px;box-shadow:0 22px 60px rgba(0,0,0,.24);padding:18px}.menuPanelInner{display:flex;flex-direction:column;gap:18px}.menuLabel{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#888}.menuLinks{display:grid;gap:3px}.menuLinks a{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #242424;font-size:18px;font-weight:400;letter-spacing:-.025em;text-decoration:none}.menuLinks a span{font-size:14px;color:#aaa}.menuNotice{font-size:12px;color:#aaa;line-height:1.45}@media(min-width:768px){.menuPanel{top:84px;right:32px;width:390px}}`}</style>
       <motion.nav initial={{y:-16, opacity:0}} animate={{y:0, opacity:1}} transition={{duration:.8, ease}}>
         <div className="cluster">
-          <a ref={headerLogo} className={overDarkSection ? 'logo logoOnDark' : 'logo'} href="#top" aria-label="ALIGN ’26 home"><LogoMark/><span className="brand">ALIGN ’26</span></a>
+          <a ref={headerLogo} className="logo" href="#top" aria-label="ALIGN ’26 home">
+            <img className="navWordmark" src={overDarkSection ? '/align-wordmark-white.webp' : '/align-wordmark-dark.webp'} alt="" width="1571" height="269" />
+          </a>
           <div className="pill desktopOnly"><span>Industry Connect</span><span>Technical Workshop</span></div>
         </div>
         <div className="cluster">
@@ -148,7 +149,9 @@ function App() {
           <div className="heroFooter">
             <div className="footGrid">
               <div>
-                <h1>ALIGN ’26</h1>
+                <h1>
+                  <img className="heroWordmark" src="/align-poster-logo.webp" alt="ALIGN ’26 — Academia Linking Industry for Growth & Networks" width="1571" height="350" fetchPriority="high" />
+                </h1>
                 <p className="heroDescription">IEEE IAS Industry–Academia Connect</p>
                 <p className="eventDate"><time dateTime="2026-12-18">Friday, 18 December 2026</time> · 9:30 AM–5:00 PM IST · LBS College of Engineering, Kasaragod</p>
                 <div className="mobileEventDetails">
@@ -180,7 +183,8 @@ function App() {
         <section className="content" id="about">
           <div className="shell">
             <h2 className="sectionTitle">About ALIGN ’26</h2>
-            <p className="lead">The IEEE Industry Applications Society Student Branch Chapter at LBSCEK is bringing students and faculty together with engineers and startup founders for an industry panel, a hands-on workshop and an individual technical quiz.</p>
+            <p className="lead">ALIGN ’26 brings students and faculty together with engineers and startup founders for an industry panel, a hands-on workshop and an individual technical quiz.</p>
+            <p className="aboutOrganizers"><strong>Jointly organized by</strong><br />{organizerCredit}</p>
             <ul className="partnerLogos" aria-label="IEEE partners" role="list">
               <li><img src="/ieee-wordmark.png" alt="IEEE" width="1192" height="348" loading="lazy" /></li>
               <li><img src="/ieee-joint-chapter-kerala.png" alt="IEEE IA, IE and PELS Joint Chapter Kerala" width="960" height="300" loading="lazy" /></li>
@@ -271,11 +275,13 @@ function App() {
         <div className="shell">
           <motion.div className="footerGrid" {...reveal} transition={{duration:.9, delay:.08, ease}}>
             <div className="footerBrand">
-              <a className="footerLogo" href="#top" aria-label="ALIGN 2026 home"><LogoMark/><strong>ALIGN ’26</strong></a>
+              <a className="footerLogo" href="#top" aria-label="ALIGN 2026 home">
+                <img className="footerWordmark" src="/align-wordmark-white.webp" alt="" width="1571" height="269" loading="lazy" />
+              </a>
               <a className="iasLogoLink" href="https://ieeeiaslbscek.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="IEEE Industry Applications Society LBSCEK website">
                 <img className="iasLogo" src="/ieee-ias-primary-logo-white.png" alt="IEEE Industry Applications Society" width="1875" height="521" loading="lazy" />
               </a>
-              <p>Organised by IEEE Industry Applications Society Student Branch Chapter, LBS College of Engineering, Kasaragod.</p>
+              <p className="footerOrganizers"><strong>Jointly organized by</strong><br />{organizerCredit}</p>
             </div>
             <nav className="footerNav" aria-label="Footer navigation">
               <span className="footerLabel">Explore</span>
