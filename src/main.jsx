@@ -9,6 +9,7 @@ import './green-pattern.css'
 import './branding.css'
 
 const ease = [0.16, 1, 0.3, 1]
+const loaderEaseOut = [0.22, 0.61, 0.36, 1]
 const registrationUrl = 'https://luma.com/event/evt-IoNI4f9zYe4N9zd'
 const reveal = { initial: { opacity: 0, y: 28, filter: 'blur(8px)' }, whileInView: { opacity: 1, y: 0, filter: 'blur(0px)' }, viewport: { once: true, amount: 0.18 }, transition: { duration: .85, ease } }
 const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=LBS+College+of+Engineering%2C+Povval%2C+Kasaragod%2C+Kerala+671542'
@@ -28,8 +29,16 @@ const organizerCredit = 'IEEE IAS SBC, IEEE SB LBSCEK & IEEE IA/IE/PELS Joint Ch
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const reduceMotion = useReducedMotion()
+  const [loaderHoldFinished, setLoaderHoldFinished] = useState(false)
+  const [loaderFinished, setLoaderFinished] = useState(false)
   const [overDarkSection, setOverDarkSection] = useState(false)
   const headerLogo = useRef(null)
+
+  useEffect(() => {
+    if (reduceMotion) return
+    const timeout = window.setTimeout(() => setLoaderHoldFinished(true), 850)
+    return () => window.clearTimeout(timeout)
+  }, [reduceMotion])
 
   useEffect(() => {
     const darkSections = document.querySelectorAll('.darkSection, .siteFooter')
@@ -71,6 +80,16 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <AnimatePresence onExitComplete={() => setLoaderFinished(true)}>
+        {!loaderHoldFinished && !reduceMotion && <motion.div className="siteLoader" aria-hidden="true">
+          <motion.div className="siteLoaderHalf" exit={{ y: '-100%' }} transition={{ duration: .78, ease: loaderEaseOut }} />
+          <motion.div className="siteLoaderHalf" exit={{ y: '100%' }} transition={{ duration: .78, ease: loaderEaseOut }} />
+          <motion.img className="siteLoaderWordmark" src="/align-wordmark-white.webp" alt="" width="1571" height="269" exit={{ opacity: 0 }} transition={{ duration: .25, ease: loaderEaseOut }} />
+          <motion.div className="siteLoaderIndicator" exit={{ opacity: 0 }} transition={{ duration: .2 }}>
+            <span />
+          </motion.div>
+        </motion.div>}
+      </AnimatePresence>
       <style>{`.menuButton{border:0;cursor:pointer;font-family:inherit}.menuPanel{position:fixed;z-index:45;top:72px;right:16px;width:min(360px,calc(100vw - 32px));background:#050505;color:#fff;border-radius:22px;box-shadow:0 22px 60px rgba(0,0,0,.24);padding:18px}.menuPanelInner{display:flex;flex-direction:column;gap:18px}.menuLabel{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#888}.menuLinks{display:grid;gap:3px}.menuLinks a{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #242424;font-size:18px;font-weight:400;letter-spacing:-.025em;text-decoration:none}.menuLinks a span{font-size:14px;color:#aaa}.menuNotice{font-size:12px;color:#aaa;line-height:1.45}@media(min-width:768px){.menuPanel{top:84px;right:32px;width:390px}}`}</style>
       <motion.nav initial={{y:-16, opacity:0}} animate={{y:0, opacity:1}} transition={{duration:.8, ease}}>
         <div className="cluster">
@@ -148,7 +167,11 @@ function App() {
 
           <div className="heroFooter">
             <div className="footGrid">
-              <div>
+              <motion.div
+                initial={false}
+                animate={loaderFinished || reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+                transition={{ duration: reduceMotion ? 0 : .72, ease: loaderEaseOut }}
+              >
                 <h1>
                   <img className="heroWordmark" src="/align-poster-logo.webp" alt="ALIGN ’26 — Academia Linking Industry for Growth & Networks" width="1571" height="350" fetchPriority="high" />
                 </h1>
@@ -175,7 +198,7 @@ function App() {
                   </a>
                   <a className="btn secondary" href="#program">View the program</a>
                 </div>
-              </div>
+              </motion.div>
             </div>
           </div>
         </section>
