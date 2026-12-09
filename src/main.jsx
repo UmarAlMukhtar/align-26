@@ -19,7 +19,7 @@ const timeline = [
   ['10:15', 'Inaugural Ceremony', 'Opening with institutional leaders, IEEE faculty advisors, speakers, student leadership and invited dignitaries.'],
   ['11:00', 'Industry Panel Discussion', 'Bridging Academia and Industry for Future-Ready Engineering Professionals. Perspectives from industry, startups and academia.'],
   ['12:00', 'Lunch Break', 'Lunch and refreshments for registered participants.'],
-  ['13:15', 'Hands-on Technical Workshop', 'Practical exposure to emerging IEEE IAS-related technologies such as robotics, industrial automation, embedded systems, Industrial IoT or additive manufacturing.'],
+  ['13:15', 'IEEE IAS Distinguished Lecture', 'A session under the IEEE IAS Distinguished Lecturer Program.'],
   ['15:00', 'Technical Quiz & Closing', 'An individual technical quiz based on the day’s concepts, followed by recognition and closing remarks.']
 ]
 
@@ -65,7 +65,7 @@ function App() {
   }, [])
 
   const navigation = [
-    ['About', '#about'], ['Program', '#program'], ['Workshop', '#workshop'],
+    ['About', '#about'], ['Program', '#program'], ['Distinguished Lecture', '#distinguished-lecture'],
     ['Why Attend', '#why-attend'], ['Venue', '#venue'], ['FAQ', '#faq'],
   ]
 
@@ -77,7 +77,7 @@ function App() {
           <a ref={headerLogo} className="logo" href="#top" aria-label="ALIGN ’26 home">
             <img className="navWordmark" src={overDarkSection ? '/align-wordmark-white.webp' : '/align-wordmark-dark.webp'} alt="" width="1571" height="269" />
           </a>
-          <div className="pill desktopOnly"><span>Industry Connect</span><span>Technical Workshop</span></div>
+          <div className="pill desktopOnly"><span>Industry Connect</span><span>Distinguished Lecture</span></div>
         </div>
         <div className="cluster">
           <a className="iasHeaderLogo desktopOnly" href="https://ieeeiaslbscek.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="IEEE Industry Applications Society LBSCEK website">
@@ -183,7 +183,7 @@ function App() {
         <section className="content" id="about">
           <div className="shell">
             <h2 className="sectionTitle">About ALIGN ’26</h2>
-            <p className="lead">ALIGN ’26 brings students and faculty together with engineers and startup founders for an industry panel, a hands-on workshop and an individual technical quiz.</p>
+            <p className="lead">ALIGN ’26 brings students and faculty together with engineers and startup founders for an industry panel, an IEEE IAS Distinguished Lecture and an individual technical quiz.</p>
             <p className="aboutOrganizers"><strong>Jointly organized by</strong><br />{organizerCredit}</p>
             <ul className="partnerLogos" aria-label="IEEE partners" role="list">
               <li><img src="/ieee-wordmark.png" alt="IEEE" width="1192" height="348" loading="lazy" /></li>
@@ -220,13 +220,10 @@ function App() {
           </div>
         </section>
 
-        <section className="content darkSection" id="workshop">
+        <section className="content darkSection" id="distinguished-lecture">
           <div className="shell">
-            <h2 className="sectionTitle">Hands-on technical workshop</h2>
-            <p className="lead">The workshop will cover an applied engineering topic. Possible topics include:</p>
-            <div className="chips">
-              {['Robotics','Industrial Automation','Embedded Systems','Industrial IoT','Additive Manufacturing'].map(x=><span className="chip" key={x}>{x}</span>)}
-            </div>
+            <h2 className="sectionTitle">IEEE IAS Distinguished Lecture</h2>
+            <p className="lead">The lecture is part of the IEEE IAS Distinguished Lecturer Program and begins at 1:15 PM IST.</p>
           </div>
         </section>
 
@@ -262,7 +259,7 @@ function App() {
               <Faq q="Who can participate?">Undergraduate and M.Tech students, IEEE and non-IEEE students, faculty members, industry professionals and other interested participants.</Faq>
               <Faq q="Is the event limited to IEEE members?">No. Students can attend without an IEEE membership.</Faq>
               <Faq q="Is food provided?">Yes. Lunch and refreshments are planned for registered participants.</Faq>
-              <Faq q="Does the event include a workshop?">Yes. The program includes a hands-on technical workshop focused on emerging IEEE IAS-related technologies.</Faq>
+              <Faq q="When is the IEEE IAS Distinguished Lecture?">The lecture begins at 1:15 PM IST.</Faq>
               <Faq q="How do I register?">Open the <a href={registrationUrl}>ALIGN ’26 registration page on Luma</a> to register.</Faq>
               <Faq q="Will certificates be provided?">Yes. Certificates will be provided.</Faq>
             </div>
@@ -285,7 +282,7 @@ function App() {
             </div>
             <nav className="footerNav" aria-label="Footer navigation">
               <span className="footerLabel">Explore</span>
-              <a href="#about">About</a><a href="#program">Program</a><a href="#workshop">Workshop</a><a href="#why-attend">Why Attend</a><a href="#venue">Venue</a><a href="#faq">FAQ</a>
+              <a href="#about">About</a><a href="#program">Program</a><a href="#distinguished-lecture">Distinguished Lecture</a><a href="#why-attend">Why Attend</a><a href="#venue">Venue</a><a href="#faq">FAQ</a>
             </nav>
             <div className="footerSocial">
               <span className="footerLabel">Follow IEEE IAS LBSCEK</span>
