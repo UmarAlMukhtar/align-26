@@ -103,6 +103,7 @@ main .sectionTitle {
 }
 
 #venue .map {
+  position: relative;
   padding: 0;
   overflow: hidden;
   border-radius: 16px;
@@ -111,7 +112,47 @@ main .sectionTitle {
 
 #venue .map iframe {
   display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  border: 0;
   filter: grayscale(1);
+}
+
+#venue .map:not(.mapActive) {
+  touch-action: pan-y pinch-zoom;
+}
+
+#venue .map:not(.mapActive) iframe {
+  pointer-events: none;
+}
+
+.mapToggle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  min-height: 44px;
+  background: rgb(255 255 255 / 80%);
+  backdrop-filter: blur(6px);
+  color: #12372a;
+  border: 1px solid #c9d4ce;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.mapToggle:focus-visible {
+  outline: 2px solid #075438;
+  outline-offset: 3px;
+}
+
+#venue .map:not(.mapActive) .mapToggle {
+  top: 50%;
+  right: auto;
+  left: 50%;
+  translate: -50% -50%;
+  gap: 8px;
+  white-space: nowrap;
 }
 
 .logoOnDark {

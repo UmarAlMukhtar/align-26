@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import ReactDOM from 'react-dom/client'
 import { AnimatePresence, motion, MotionConfig, useReducedMotion } from 'motion/react'
-import { ArrowUpRight, CalendarDays, Instagram, Linkedin, MapPin, Plus, X } from 'lucide-react'
+import { ArrowUpRight, CalendarDays, Hand, Instagram, Linkedin, MapPin, Plus, X } from 'lucide-react'
 import './styles.css'
 import './footer.css'
 import './motion.css'
@@ -270,7 +270,7 @@ function App() {
                 <p>LBS College of Engineering<br/>Kasaragod, Kerala</p>
                 <div className="buttons"><a className="btn primary" href={mapsUrl} target="_blank" rel="noreferrer">Get Directions</a></div>
               </div>
-              <div className="map"><iframe title="LBS College of Engineering location" src={mapsEmbedUrl} style={{width:'100%', height:'100%', minHeight:320, border:0}} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div>
+              <VenueMap />
             </div>
           </div>
         </section>
@@ -318,6 +318,45 @@ function App() {
         </div>
       </footer>
     </MotionConfig>
+  )
+}
+
+function VenueMap() {
+  const [active, setActive] = useState(false)
+  const [touchOnly, setTouchOnly] = useState(() => window.matchMedia('(hover: none) and (pointer: coarse)').matches)
+  const interactive = !touchOnly || active
+
+  useEffect(() => {
+    const input = window.matchMedia('(hover: none) and (pointer: coarse)')
+    const updateInput = () => {
+      setTouchOnly(input.matches)
+      setActive(false)
+    }
+    input.addEventListener('change', updateInput)
+    return () => input.removeEventListener('change', updateInput)
+  }, [])
+
+  return (
+    <div className={interactive ? 'map mapActive' : 'map'}>
+      {touchOnly && <button
+        className="btn mapToggle"
+        type="button"
+        aria-controls="venue-map"
+        onClick={() => setActive(value => !value)}
+      >
+        {!active && <Hand size={16} aria-hidden="true" />}
+        {active ? 'Done with map' : 'Interact with map'}
+      </button>}
+      <iframe
+        id="venue-map"
+        title="LBS College of Engineering location"
+        src={mapsEmbedUrl}
+        inert={!interactive}
+        tabIndex={interactive ? 0 : -1}
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+      />
+    </div>
   )
 }
 
