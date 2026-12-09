@@ -293,7 +293,7 @@ function App() {
 
       <footer className="siteFooter">
         <div className="shell">
-          <motion.div className="footerGrid" {...reveal} transition={{duration:.9, delay:.08, ease}}>
+          <div className="footerGrid">
             <div className="footerBrand">
               <a className="footerLogo" href="#top" aria-label="ALIGN 2026 home">
                 <img className="footerWordmark" src="/align-wordmark-white.webp" alt="" width="1571" height="269" loading="lazy" />
@@ -313,8 +313,8 @@ function App() {
               <a href="https://www.linkedin.com/showcase/ieee-ias-lbscek/" target="_blank" rel="noopener noreferrer"><Linkedin size={18}/><span>LinkedIn</span><ArrowUpRight size={16}/></a>
               <a href="https://ieeeiaslbscek.vercel.app/" target="_blank" rel="noopener noreferrer"><span className="webGlyph">www</span><span>Chapter website</span><ArrowUpRight size={16}/></a>
             </div>
-          </motion.div>
-          <motion.div className="footerBottom" {...reveal} transition={{duration:.8, delay:.12, ease}}><span>© 2026 IEEE IAS SBC LBSCEK</span><span>18 December 2026 · Kasaragod, Kerala</span><a href="#top">Back to top ↑</a></motion.div>
+          </div>
+          <div className="footerBottom"><span>© 2026 IEEE IAS SBC LBSCEK</span><span>18 December 2026 · Kasaragod, Kerala</span><a href="#top">Back to top ↑</a></div>
         </div>
       </footer>
     </MotionConfig>
