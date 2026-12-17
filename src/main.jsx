@@ -16,12 +16,15 @@ const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=LBS+College+of+
 const mapsEmbedUrl = 'https://www.openstreetmap.org/export/embed.html?bbox=75.07703%2C12.50133%2C75.08453%2C12.50583&layer=mapnik&marker=12.50358%2C75.08078'
 
 const timeline = [
-  ['09:30', 'Registration & Reporting', 'Participant arrival, reporting and attendance.'],
-  ['10:15', 'Inaugural Ceremony', 'Opening with institutional leaders, IEEE faculty advisors, speakers, student leadership and invited dignitaries.'],
-  ['11:00', 'Industry Panel Discussion', 'Bridging Academia and Industry for Future-Ready Engineering Professionals. Perspectives from industry, startups and academia.'],
-  ['12:00', 'Lunch Break', 'Lunch and refreshments for registered participants.'],
-  ['13:15', 'IEEE IAS Distinguished Lecture', 'A session under the IEEE IAS Distinguished Lecturer Program.'],
-  ['15:00', 'Technical Quiz & Closing', 'An individual technical quiz based on the day’s concepts, followed by recognition and closing remarks.']
+  ['09:00–09:30', 'Registration', 'Organising Team'],
+  ['09:30–10:30', 'Inauguration & Welcome', 'IEEE / LBS College Representatives'],
+  ['10:30–10:45', 'Tea Break'],
+  ['10:45–12:00', 'Exploring Career Opportunities in the Electric Vehicle Industry', 'Ajmal Fayis P'],
+  ['12:00–13:30', 'Lunch Break'],
+  ['13:30–14:00', 'Technical Poster Presentation (Final)'],
+  ['14:00–16:00', 'IEEE IAS Distinguished Lecture', 'Dr. Deepakkumar Fulwani'],
+  ['16:00–16:15', 'Technical Quiz'],
+  ['16:15–16:45', 'Valedictory Ceremony']
 ]
 
 const organizerCredit = 'IEEE IAS SBC, IEEE SB LBSCEK & IEEE IA/IE/PELS Joint Chapter Kerala'
@@ -176,11 +179,11 @@ function App() {
                   <img className="heroWordmark" src="/align-poster-logo.webp" alt="ALIGN ’26 — Academia Linking Industry for Growth & Networks" width="1571" height="350" fetchPriority="high" />
                 </h1>
                 <p className="heroDescription">IEEE IAS Industry–Academia Connect</p>
-                <p className="eventDate"><time dateTime="2026-12-18">Friday, 18 December 2026</time> · 9:30 AM–5:00 PM IST · LBS College of Engineering, Kasaragod</p>
+                <p className="eventDate"><time dateTime="2026-12-18">Friday, 18 December 2026</time> · 9:00 AM–4:45 PM IST · LBS College of Engineering, Kasaragod</p>
                 <div className="mobileEventDetails">
                   <div>
                     <CalendarDays size={20} aria-hidden="true" />
-                    <p><time dateTime="2026-12-18">Friday, 18 December 2026</time><span>9:30 AM–5:00 PM IST</span></p>
+                    <p><time dateTime="2026-12-18">Friday, 18 December 2026</time><span>9:00 AM–4:45 PM IST</span></p>
                   </div>
                   <div>
                     <MapPin size={20} aria-hidden="true" />
@@ -206,7 +209,7 @@ function App() {
         <section className="content" id="about">
           <div className="shell">
             <h2 className="sectionTitle">About ALIGN ’26</h2>
-            <p className="lead">ALIGN ’26 brings students and faculty together with engineers and startup founders for an industry panel, an IEEE IAS Distinguished Lecture and an individual technical quiz.</p>
+            <p className="lead">ALIGN ’26 brings students and faculty together with engineering professionals for a talk on electric vehicle careers, a technical poster final, an IEEE IAS Distinguished Lecture and a technical quiz.</p>
             <p className="aboutOrganizers"><strong>Jointly organized by</strong><br />{organizerCredit}</p>
             <ul className="partnerLogos" aria-label="IEEE partners" role="list">
               <li><img src="/ieee-wordmark.png" alt="IEEE" width="1192" height="348" loading="lazy" /></li>
@@ -224,7 +227,7 @@ function App() {
               {timeline.map(([time,title,text]) => (
                 <motion.div className="row" key={time+title} {...reveal}>
                   <div className="time">{time}</div>
-                  <div><h3>{title}</h3><p>{text}</p></div>
+                  <div><h3>{title}</h3>{text && <p>{text}</p>}</div>
                 </motion.div>
               ))}
             </div>
@@ -233,20 +236,15 @@ function App() {
 
         <section className="content darkSection">
           <div className="shell">
-            <h2 className="sectionTitle">Industry panel</h2>
-            <p className="lead">How does an engineering degree prepare students for their first industry role? The panel brings together an industry professional, a startup founder and a faculty moderator.</p>
-            <div className="grid3">
-              <Card title="Industry professional">Perspective from power systems, automation, manufacturing, renewable energy or electrical infrastructure.</Card>
-              <Card title="Startup founder">Perspective from building products in robotics, automation, embedded systems, industrial IoT, additive manufacturing or clean technology.</Card>
-              <Card title="Faculty moderator">A senior faculty member will connect the discussion to engineering curricula and research opportunities.</Card>
-            </div>
+            <h2 className="sectionTitle">Exploring Career Opportunities in the Electric Vehicle Industry</h2>
+            <p className="lead">Ajmal Fayis P · 10:45 AM–12:00 PM IST</p>
           </div>
         </section>
 
         <section className="content darkSection" id="distinguished-lecture">
           <div className="shell">
             <h2 className="sectionTitle">IEEE IAS Distinguished Lecture</h2>
-            <p className="lead">The lecture is part of the IEEE IAS Distinguished Lecturer Program and begins at 1:15 PM IST.</p>
+            <p className="lead">Dr. Deepakkumar Fulwani will speak as part of the IEEE IAS Distinguished Lecturer Program from 2:00 to 4:00 PM IST.</p>
           </div>
         </section>
 
@@ -282,7 +280,7 @@ function App() {
               <Faq q="Who can participate?">Undergraduate and M.Tech students, IEEE and non-IEEE students, faculty members, industry professionals and other interested participants.</Faq>
               <Faq q="Is the event limited to IEEE members?">No. Students can attend without an IEEE membership.</Faq>
               <Faq q="Is food provided?">Yes. Lunch and refreshments are planned for registered participants.</Faq>
-              <Faq q="When is the IEEE IAS Distinguished Lecture?">The lecture begins at 1:15 PM IST.</Faq>
+              <Faq q="When is the IEEE IAS Distinguished Lecture?">The lecture runs from 2:00 to 4:00 PM IST.</Faq>
               <Faq q="How do I register?">Open the <a href={registrationUrl}>ALIGN ’26 registration page on Luma</a> to register.</Faq>
               <Faq q="Will certificates be provided?">Yes. Certificates will be provided.</Faq>
             </div>
